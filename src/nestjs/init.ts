@@ -7,7 +7,7 @@ import { NestInstrumentation } from '@opentelemetry/instrumentation-nestjs-core'
 import { PgInstrumentation } from '@opentelemetry/instrumentation-pg';
 import { resourceFromAttributes } from '@opentelemetry/resources';
 import { NodeSDK } from '@opentelemetry/sdk-node';
-import { BatchSpanProcessor, ParentBasedSampler, TraceIdRatioBasedSampler } from '@opentelemetry/sdk-trace-base';
+import { BatchSpanProcessor, ParentBasedSampler, TraceIdRatioBasedSampler } from '@opentelemetry/sdk-trace';
 import { SupportDock } from '../monitoring/client';
 import type { MonitoringOptions } from '../monitoring/types';
 import { ScrubbingExporter } from './scrub';
@@ -67,7 +67,7 @@ export function initNestMonitoring(options: NestMonitoringOptions): void {
             'service.version': config.release,
         }),
         sampler: new ParentBasedSampler({ root: new TraceIdRatioBasedSampler(ratio) }),
-        spanProcessors: [new BatchSpanProcessor(new ScrubbingExporter(exporter), { scheduledDelayMillis: 10_000 })],
+        spanProcessors: [new BatchSpanProcessor({ exporter: new ScrubbingExporter(exporter), scheduledDelayMillis: 10_000 })],
         instrumentations: [
             new HttpInstrumentation({ applyCustomAttributesOnSpan: routeFromRequest }),
             new ExpressInstrumentation(),

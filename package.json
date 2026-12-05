@@ -1,6 +1,6 @@
 {
     "name": "@bangkeut-technology/supportdock-sdk",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "description": "SupportDock SDK — feedback, FAQs and opt-in monitoring (errors, crashes, NestJS tracing) for your apps",
     "author": "bill&go (https://billandgo.app)",
     "homepage": "https://supportdock.io",

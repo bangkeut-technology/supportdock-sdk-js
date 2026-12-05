@@ -235,10 +235,12 @@ Requires the Express adapter (the default). Install the SDK plus the OpenTelemet
 
 ```bash
 npm i @bangkeut-technology/supportdock-sdk @opentelemetry/sdk-node @opentelemetry/api @opentelemetry/core \
-  @opentelemetry/resources @opentelemetry/sdk-trace-base @opentelemetry/exporter-trace-otlp-http \
+  @opentelemetry/resources @opentelemetry/sdk-trace @opentelemetry/exporter-trace-otlp-http \
   @opentelemetry/instrumentation-http @opentelemetry/instrumentation-express \
   @opentelemetry/instrumentation-nestjs-core @opentelemetry/instrumentation-pg @opentelemetry/instrumentation-ioredis
 ```
+
+From 0.8.0 the preset runs on OpenTelemetry 3 (`@opentelemetry/api` 1.10, `core` / `resources` / `sdk-trace` 3.x, `sdk-node` and the HTTP exporter 0.300+). `@opentelemetry/sdk-trace-base` is no longer used: OpenTelemetry 3 renamed it `@opentelemetry/sdk-trace`. Apps still on OpenTelemetry 2 should stay on SDK 0.7.x.
 
 On `SIGTERM` and `SIGINT` the preset flushes buffered traces and errors (up to 2 s), then lets the signal stop the process. If your app has its own listener, for example Nest's `app.enableShutdownHooks()`, that listener owns the exit.
 

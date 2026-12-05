@@ -9,7 +9,7 @@ const instrumentation_nestjs_core_1 = require("@opentelemetry/instrumentation-ne
 const instrumentation_pg_1 = require("@opentelemetry/instrumentation-pg");
 const resources_1 = require("@opentelemetry/resources");
 const sdk_node_1 = require("@opentelemetry/sdk-node");
-const sdk_trace_base_1 = require("@opentelemetry/sdk-trace-base");
+const sdk_trace_1 = require("@opentelemetry/sdk-trace");
 const client_1 = require("../monitoring/client");
 const scrub_1 = require("./scrub");
 let sdk = null;
@@ -59,8 +59,8 @@ function initNestMonitoring(options) {
             'service.name': options.serviceName ?? process.env.npm_package_name ?? 'nestjs-app',
             'service.version': config.release,
         }),
-        sampler: new sdk_trace_base_1.ParentBasedSampler({ root: new sdk_trace_base_1.TraceIdRatioBasedSampler(ratio) }),
-        spanProcessors: [new sdk_trace_base_1.BatchSpanProcessor(new scrub_1.ScrubbingExporter(exporter), { scheduledDelayMillis: 10000 })],
+        sampler: new sdk_trace_1.ParentBasedSampler({ root: new sdk_trace_1.TraceIdRatioBasedSampler(ratio) }),
+        spanProcessors: [new sdk_trace_1.BatchSpanProcessor({ exporter: new scrub_1.ScrubbingExporter(exporter), scheduledDelayMillis: 10000 })],
         instrumentations: [
             new instrumentation_http_1.HttpInstrumentation({ applyCustomAttributesOnSpan: routeFromRequest }),
             new instrumentation_express_1.ExpressInstrumentation(),
